@@ -1,0 +1,7 @@
+index_now.settings:
+  type: config_object
+  label: "Index Now settings"
+  mapping:
+    api_key:
+      type: string
+      label: 'API key'

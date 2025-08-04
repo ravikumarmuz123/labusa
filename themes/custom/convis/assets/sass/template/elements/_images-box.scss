@@ -1,0 +1,32 @@
+.images-box-one{
+	&__single{
+		padding: 30px;
+		box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+		text-align: center;
+		border: 1px solid $border-color;
+		position: relative;
+		margin-bottom: 30px;
+	}
+	&__image{
+		margin-bottom: 20px;
+	}
+	&__title{
+		font-size: 20px;
+	}
+}
+.images-box-two{
+	&__single{
+		padding: 30px 30px 20px;
+		box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+		text-align: center;
+		border: 1px solid $border-color;
+		position: relative;
+		margin-bottom: 30px;
+	}
+	&__image{
+		margin-bottom: 20px;
+	}
+	&__title{
+		font-size: 20px;
+	}
+}

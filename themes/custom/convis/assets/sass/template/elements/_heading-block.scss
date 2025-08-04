@@ -1,0 +1,147 @@
+.gsc-heading{
+	padding: 0 0 60px;
+	display: block;
+	width: 100%;
+	@include clearfix();
+	@media(max-width: 1024px){
+	  padding: 0 0 30px;
+	}
+	&__title{
+	  	position: relative;
+	  	margin: 0;
+	  	letter-spacing: -0.9px;
+	  	font-size: 45px;
+	  	@media(max-width: 1024px){
+		  	font-size: 40px;
+		}
+		@media(max-width: 991px){
+		  	font-size: 30px;
+		}
+		span{
+			font-weight: 300;
+		}
+	}
+	&__sub-title{
+		font-size: 20px;
+		font-weight: 600;
+		margin-bottom: 10px;
+		margin-top: -8px;
+		> span{
+		  	padding-left: 20px;
+		  	position: relative;
+		  	&:after{
+			 	content: '';
+			 	@include size(2px, 18px);
+			 	background: $theme-color-second;
+			 	position: absolute;
+			 	top: 50%;
+			 	left: 0;
+			 	transform: translateY(-50%);
+			 	z-index: 1;
+		  	}
+		}
+	}
+	&__desc{
+		margin: 30px 0 0;
+	}
+	&__action{
+	 	margin-top: 40px;
+	 	@include media-breakpoint-down(md){
+			margin-top: 30px;
+	 	}
+	}
+	&__align-center{
+	  	text-align: center;
+	  	margin: 0 auto;
+	  	.gsc-heading__desc{
+	  		margin: 15px 0 0;
+	  	}
+	}
+  	&__align-left{
+	 	text-align: left;
+ 	}
+  	&__align-right{
+	 	text-align: right;
+	 	@include clearfix();
+  	}
+}
+
+.style-2{
+	&.gsc-heading{
+		padding-bottom: 30px;
+	}
+	.gsc-heading{
+		&__sub-title{
+			color: $body-color;
+			margin: 0;
+			span{
+				padding: 0;
+				font-weight: 400;
+				font-size: 16px;
+				&:after, &:before{
+					display: none;
+				}
+			}
+		}
+		&__title{
+		  	position: relative;
+		  	margin: 0;
+		  	font-size: 20px;
+		  	font-weight: 600;
+		  	line-height: 32px;
+		  	span{
+		  		font-weight: 800;
+		  		text-decoration: underline;
+		  		text-decoration-thickness: 2px;
+		  		text-underline-offset: 6px;
+		  	}
+		}
+		&__desc{
+			font-size: 16px;
+			margin-top: 28px;
+		}
+	}
+}
+
+.style-3{
+	.gsc-heading{
+		&__sub-title{
+			color: $link-color;
+			margin-bottom: 10px;
+			span{
+				padding: 0;
+				font-weight: 600;
+				font-size: 20px;
+				&:after{
+					display: none;
+				}
+				&:before{
+					content: "\f101";
+					font-family: $font-icon;
+					color: $theme-color;
+					margin-right: 10px;
+					font-size: 18px;
+				}
+			}
+		}
+		&__title{
+		  	position: relative;
+		  	margin: 0;
+		  	font-size: 45px;
+		  	@media(max-width: 1024px){
+			  	font-size: 40px;
+			}
+			@media(max-width: 991px){
+			  	font-size: 30px;
+			}
+		  	span{
+		  		color: $theme-color;
+		  		font-weight: 700;
+		  	}
+		}
+		&__desc{
+			font-size: 18px;
+			margin-top: 32px;
+		}
+	}
+}

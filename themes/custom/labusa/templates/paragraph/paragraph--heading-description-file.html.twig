@@ -1,0 +1,25 @@
+{%
+set classes = [
+'paragraph',
+'paragraph--type--' ~ paragraph.bundle|clean_class,
+'paragraph-id--' ~ paragraph.id(),
+view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+not paragraph.isPublished() ? 'paragraph--unpublished',
+paragraph.field_content_display.value
+]
+%}
+
+<div{{ attributes.addClass(classes) }}>
+    <h5 class="title">{{ paragraph.field_heading.value }}</h5>
+    <div class="description">{{ paragraph.field_description.value|raw }}</div>
+    {% if paragraph.field_cta is not empty %}
+    <div class="cta-wrapper">
+        <a href="{{ content.field_cta.0['#url'] }}" class="btn-secondary">{{ paragraph.field_cta.title }}</a>
+    </div>
+    {% endif %}
+    {% if paragraph.field_upload_file is not empty %}
+    <div class="file-wrapper">
+        <a href="{{ file_url(paragraph.field_upload_file.entity.uri.value) }}" class="cta-link-left-aligned" target="_blank">{{ paragraph.field_upload_file.description }}</a>
+    </div>
+    {% endif %}
+</div>

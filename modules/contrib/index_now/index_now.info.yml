@@ -1,0 +1,13 @@
+name: Index Now
+type: "module"
+description: "Submit requests to search engines when content has been created, updated or deleted on your website"
+package: Web services
+configure: index_now.settings
+core_version_requirement: ^10.0 || ^11
+dependencies:
+  - config_split:config_split
+
+# Information added by Drupal.org packaging script on 2025-01-30
+version: '3.1.3'
+project: 'index_now'
+datestamp: 1738263404

@@ -1,0 +1,6 @@
+
+/vendor
+/sites/*/settings.local.php
+
+# Ignore files
+.env

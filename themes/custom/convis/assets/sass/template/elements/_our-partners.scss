@@ -1,0 +1,32 @@
+.gsc-our-partners{
+  @include clearfix();
+  margin-bottom: 30px;
+  .image{
+    width: 35%;
+    float: left;
+    @media(max-width: 400px){
+      width: 100%;
+      text-align: center;
+    }
+  }
+  .content-inner{
+    width: 65%;
+    float: left;
+    padding-left: 30px;
+    @media(max-width: 400px){
+      width: 100%;
+    }
+    .title{
+      font-size: 20px;
+    }
+    .info{
+      font-size: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid $border-color;
+      margin-bottom: 20px;
+      .category{
+        color: $body-color;
+      }
+    }
+  }
+}

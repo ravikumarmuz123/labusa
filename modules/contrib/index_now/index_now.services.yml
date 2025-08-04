@@ -1,0 +1,29 @@
+services:
+  index_now.apikey.manager:
+    class: Drupal\index_now\Service\IndexNowKeyManager
+    arguments:
+      - '@config.factory'
+      - '@uuid'
+
+  index_now.indexnow:
+    class: Drupal\index_now\Service\IndexNow
+    arguments:
+      - '@http_client'
+      - '@config.factory'
+      - '@index_now.apikey.manager'
+      - '@messenger'
+      - '@logger.factory'
+
+  index_now.path_processor:
+    class: Drupal\index_now\PathProcessor\IndexNowPathProcessor
+    arguments:
+      - '@index_now.apikey.manager'
+    tags:
+      - { name: path_processor_inbound }
+
+  index_now.key_commands:
+    class: Drupal\index_now\Drush\Commands\IndexNowKeyCommands
+    tags:
+      - { name: drush.command }
+    arguments:
+      - '@index_now.apikey.manager'

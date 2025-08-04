@@ -1,0 +1,170 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for Custom Menu Fields module.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Database\Database;
+use Drupal\Component\Utility\Html;
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function custom_menu_fields_form_menu_link_content_form_alter(&$form, FormStateInterface $form_state, $form_id)
+{
+    $menu_link = $form_state->getFormObject()->getEntity();
+
+    // Only add fields if this is the main navigation menu
+    if ($menu_link->getMenuName() !== 'main') {
+        return;
+    }
+
+    $menu_link_id = $menu_link->uuid();
+
+    // Get existing values
+    $connection = Database::getConnection();
+    $existing = $connection->select('custom_menu_fields', 'cmf')
+        ->fields('cmf')
+        ->condition('menu_link_id', $menu_link_id)
+        ->execute()
+        ->fetchAssoc();
+
+    // Add description field
+    $form['menu_description'] = [
+        '#type' => 'text_format',
+        '#title' => t('Menu Description'),
+        '#default_value' => $existing ? $existing['description'] : '',
+        '#format' => 'full_html',
+        '#description' => t('Enter a description for this menu item. HTML is allowed.'),
+        '#weight' => 1,
+    ];
+
+    // Add display option field
+    $form['display_option'] = [
+        '#type' => 'select',
+        '#title' => t('Display Option'),
+        '#options' => [
+            'title' => t('Show Title Only'),
+            'description' => t('Show Description Only'),
+            'both' => t('Show Both'),
+        ],
+        '#default_value' => $existing ? $existing['display_option'] : 'title',
+        '#description' => t('Choose what to display in the menu.'),
+        '#weight' => 2,
+    ];
+
+    // Add submit handler
+    $form['actions']['submit']['#submit'][] = 'custom_menu_fields_form_submit';
+}
+
+/**
+ * Custom submit handler for menu link form.
+ */
+function custom_menu_fields_form_submit($form, FormStateInterface $form_state)
+{
+    $menu_link = $form_state->getFormObject()->getEntity();
+    $menu_link_id = $menu_link->uuid();
+
+    $connection = Database::getConnection();
+
+    // Check if record exists
+    $exists = $connection->select('custom_menu_fields', 'cmf')
+        ->fields('cmf')
+        ->condition('menu_link_id', $menu_link_id)
+        ->execute()
+        ->fetchField();
+
+    $fields = [
+        'menu_link_id' => $menu_link_id,
+        'description' => $form_state->getValue('menu_description')['value'],
+        'display_option' => $form_state->getValue('display_option'),
+    ];
+
+    try {
+        if ($exists) {
+            // Update existing record
+            $connection->update('custom_menu_fields')
+                ->fields($fields)
+                ->condition('menu_link_id', $menu_link_id)
+                ->execute();
+        } else {
+            // Insert new record
+            $connection->insert('custom_menu_fields')
+                ->fields($fields)
+                ->execute();
+        }
+        \Drupal::messenger()->addMessage(t('Menu item details have been saved successfully.'));
+    } catch (\Exception $e) {
+        \Drupal::messenger()->addError(t('Error saving menu item details.'));
+        \Drupal::logger('custom_menu_fields')->error($e->getMessage());
+    }
+}
+
+/**
+ * Implements hook_preprocess_menu().
+ */
+
+ /**
+ * Implements hook_preprocess_menu().
+ */
+function custom_menu_fields_preprocess_menu(&$variables)
+{
+    // Only process the main navigation menu.
+    if ($variables['menu_name'] !== 'main') {
+        return;
+    }
+
+    $connection = \Drupal::database();
+
+    // Recursive function to process all levels of menu items.
+    $process_menu_items = function (&$items) use ($connection, &$process_menu_items) {
+        foreach ($items as &$item) {
+            if ($item['url']->isRouted()) {
+                // Load the menu link content entity.
+                $entity = $item['original_link']->getEntity();
+                if ($entity) {
+                    // Use the entity's UUID for a consistent identifier.
+                    $menu_link_id = $entity->uuid();
+
+                    // Retrieve custom fields from the database.
+                    $custom_fields = $connection->select('custom_menu_fields', 'cmf')
+                        ->fields('cmf')
+                        ->condition('menu_link_id', $menu_link_id)
+                        ->execute()
+                        ->fetchAssoc();
+
+                    if ($custom_fields) {
+                        // Sanitize the description HTML.
+                        $description = \Drupal\Component\Utility\Html::normalize($custom_fields['description']);
+
+                        if ($custom_fields['display_option'] == 'description') {
+                            $item['title'] = [
+                                '#markup' => $description,
+                                '#allowed_tags' => ['span', 'strong', 'em', 'br', 'div'],
+                            ];
+                            $item['attributes']->addClass('nav-description');
+                        }
+                        if ($custom_fields['display_option'] == 'both') {
+                            $item['custom_description'] = [
+                                '#markup' => $description,
+                                '#allowed_tags' => ['span', 'strong', 'em', 'a', 'br', 'p', 'div'],
+                            ];
+                            $item['attributes']->addClass('has-description');
+                        }
+                    }
+                }
+            }
+
+            // Recursively process submenu items.
+            if (!empty($item['below'])) {
+                $process_menu_items($item['below']);
+            }
+        }
+    };
+
+    // Process all menu items recursively.
+    $process_menu_items($variables['items']);
+}
+

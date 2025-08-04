@@ -1,0 +1,28 @@
+<?php
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Url;
+use Drupal\webform\Utility\WebformDialogHelper;
+
+/**
+ * Implements hook_entity_operation().
+ */
+function webform_ban_entity_operation(EntityInterface $entity) {
+  $operations = [];
+  if ($entity->getEntityType()->id() == 'webform_submission') {
+    if (\Drupal::moduleHandler()->moduleExists('ban') && \Drupal::currentUser()->hasPermission('ban IP addresses')) {
+      /** @var \Drupal\ban\BanIpManager */
+      $ban_ip_manager = \Drupal::service('ban.ip_manager');
+      /** @var \Drupal\webform\Entity\WebformSubmission $entity */
+      if (!$ban_ip_manager->isBanned($entity->getRemoteAddr())) {
+          $operations['block'] = [
+          'title' => t('Ban IP Address'),
+          'weight' => 100,
+          'url' => Url::fromRoute('ban.admin_page', ['default_ip' => $entity->getRemoteAddr()]),
+          'attributes' => WebformDialogHelper::getModalDialogAttributes(WebformDialogHelper::DIALOG_NARROW),
+          ];
+      }
+    }
+  }
+  return $operations;
+}

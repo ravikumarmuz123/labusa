@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - webform_ban
+id: webform_submission_ban_ip_address
+label: 'Ban IP Address'
+type: webform_submission
+plugin: webform_submission_ban_ip_address
+configuration: {  }

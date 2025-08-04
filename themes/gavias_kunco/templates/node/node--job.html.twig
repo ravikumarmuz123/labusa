@@ -1,0 +1,225 @@
+{%
+  set classes = [
+    'node',
+    'node--type-' ~ node.bundle|clean_class,
+    node.isPromoted() ? 'node--promoted',
+    node.isSticky() ? 'node--sticky',
+    not node.isPublished() ? 'node--unpublished',
+    view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+    'clearfix',
+  ]
+%}
+
+
+<article{{ attributes.addClass(classes)|without('about') }}>
+  <header>
+    {{ title_prefix }}
+    {% if not page %}
+      <h2{{ title_attributes.addClass('node__title') }}>
+        <a href="{{ url }}" rel="bookmark">{{ label }}</a>
+      </h2>
+    {% endif %}
+    {% set title_suffix = '' %}
+    {{ title_suffix }}
+  </header>
+  
+<div{{ content_attributes.addClass('node__content', 'clearfix') }}>
+
+<div class="field field--name-field-content-builder field--type-gavias-content-builder field--label-hidden field__item"><div class="gavias-blockbuilder-content">
+  <div class="gavias-builder--content">		<div class="gbb-row-wrapper">
+		<div class=" gbb-row  bg-size-cover "  style="" >
+		    <div class="bb-inner remove_padding_bottom">  
+		      	<div class="bb-container container">
+			        <div class="row">
+			        <div class="row-wrapper clearfix">
+							<div  class="gsc-column col-lg-6 col-md-6 col-sm-12 col-xs-12 ">
+                        <div class="column-inner  bg-size-cover  " style="margin-bottom:30px">
+                        <div class="column-content-inner">
+                                       <div class="widget gsc-image text-left "  >
+                              <div class="widget-content">
+                                 {{ content.field_job_banner }}
+                              </div>
+                           </div>    
+                           </div>  
+                        </div>
+	                  </div>
+	   		      <div  class="gsc-column col-lg-6 col-md-6 col-sm-12 col-xs-12 ">
+	               <div class="column-inner  bg-size-cover  " >
+                  <div class="column-content-inner">
+                        <div class="widget gsc-heading  align-left style-1 text-dark " >
+                           <h2 class="title"><span>{{ node.title.value }} </span></h2> 
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="gbb-row-wrapper">
+                              <div class=" gbb-row  bg-size-cover "  style="" >
+                        <div class="bb-inner ">  
+                           <div class="bb-container container">
+                              <div class="row">
+                                 <div class="row-wrapper clearfix">
+                                       <div  class="gsc-column col-lg-5 col-md-5 col-sm-12 col-xs-12 ">
+                                          <div class="column-inner  bg-size-cover  " >
+                                             <div class="column-content-inner">
+                                                   <div class="widget gsc-icon-box left text-dark"  >
+                                                      <div class="highlight-icon">
+                                                      <span class="icon-container fa-2x   text-theme " >
+                                                         <span class="icon gv-icon-563"></span>                                              
+                                                      </span>
+                                                      </div>
+                                                      <div class="highlight_content">
+                                                         <div class="title">
+                                                            Job Code                  
+                                                         </div>
+                                                         <div class="desc"><p>{{ node.field_job_code.value }}</p></div>
+                                                      </div>
+                                                   </div> 
+
+                                                   <div class="widget gsc-icon-box left text-dark"  >
+                                                      <div class="highlight-icon">
+                                                            <span class="icon-container fa-2x   text-theme " >
+                                                               <span class="icon  gv-icon-1110"></span>                                              
+                                                            </span>
+                                                         </div>
+                                                      
+                                                      <div class="highlight_content">
+                                                         <div class="title">Term </div>
+                                                         <div class="desc"><p>{{ content.field_terms|raw }}</p></div>
+                                                      </div>
+                                                   </div> 
+                                             </div>  
+                                          </div>
+                                       </div>
+                                       <div  class="gsc-column col-lg-6 col-md-6 col-sm-12 col-xs-12 ">
+                                          <div class="column-inner  bg-size-cover  " >
+                                             <div class="column-content-inner">
+                                                <div class="widget gsc-icon-box left text-dark"  >
+                                                   <div class="highlight-icon">
+                                                      <span class="icon-container fa-2x   text-theme " >
+                                                         <span class="icon  gv-icon-1138"></span>                                              
+                                                      </span>
+                                                   </div>
+                                                   <div class="highlight_content">
+                                                      <div class="title"> Location</div>
+                                                      <div class="desc"><p>{{ content.field_job_location|raw }}</p></div>
+                                                   </div>
+                                                </div> 
+                                       
+                                                <div class="widget gsc-icon-box left text-dark"  >
+                                                   <div class="highlight-icon">
+                                                      <span class="icon-container fa-2x   text-theme " >
+                                                         <span class="icon  gv-icon-984"></span>                                              
+                                                      </span>
+                                                   </div>
+                                                   <div class="highlight_content">
+                                                      <div class="title">Salary/Rate </div>
+                                                      <div class="desc"><p>{{ node.field_salary_rate.value }}</p></div>
+                                                   </div>
+                                                </div> 
+                                             </div>  
+                                          </div>
+                                       </div>
+                                       <div  class="gsc-column col-lg-12 col-md-12 col-sm-12 col-xs-12 ">
+                                          <div class="column-inner  bg-size-cover  " >
+                                             <div class="column-content-inner">
+                                                   <div class="widget gsc-icon-box left text-dark"  >
+                                                      <div class="highlight-icon">
+                                                      <span class="icon-container fa-2x   text-theme " >
+                                                         <span class="icon  gv-icon-370"></span>                                              
+                                                      </span>
+                                                      </div>
+                                                      <div class="highlight_content">
+                                                         <div class="title">Skills Required</div>
+                                                         <div class="desc"><p>{{ content.field_skills_required|raw }}</p></div>
+                                                      </div>
+                                                   </div> 
+                                             </div>  
+                                          </div>
+                                       </div>
+                                    </div>
+                                 </div>
+                                 </div>
+                                 </div>  
+                              </div>  
+                           </div>
+                        </div>  
+                     </div>
+                  </div>
+	   				</div>
+	     	 			</div>
+    				</div>
+  				</div>  
+			  	</div>  
+		   </div>
+			<div class="gbb-row-wrapper">
+		  			<div class=" gbb-row  bg-size-cover "  style="" >
+                  <div class="bb-inner remove_padding_top">  
+                     <div class="bb-container container">
+                        <div class="row">
+                           <div class="row-wrapper clearfix">
+                                 <div  class="gsc-column col-lg-12 col-md-12 col-sm-12 col-xs-12 ">
+                                    <div class="column-inner  bg-size-cover  " >
+                                       <div class="column-content-inner">
+                                          <div class="widget align-left style-1 text-dark " >
+                                                <h2 class="title"><span>Overview</span></h2>                     
+                                          </div>
+                                          <div class="clearfix"></div>
+                                          <div class="custom-text  " ><p>{{ content.body|raw }}</p>
+                                          </div>	         
+                                       </div>  
+                                    </div>
+                                 </div>
+                                 <div  class="gsc-column col-lg-12 col-md-12 col-sm-12 col-xs-12 ">
+                                    <div class="column-inner  bg-size-cover  " style="margin-top:30px">
+                                       <div class="column-content-inner">
+                                          <div class="widget align-left style-1 text-dark " >
+                                             <h2 class="title"><span>Responsibilities</span></h2>                     
+                                          </div>
+                                          <div class="clearfix"></div>
+                                          <div class="custom-text  " ><p>{{ content.field_responsibilities|raw }}</p>
+                                          </div>	         
+                                       </div>  
+                                    </div>
+                                 </div>
+                                 <div  class="gsc-column col-lg-12 col-md-12 col-sm-12 col-xs-12 ">
+                                    <div class="column-inner  bg-size-cover  " style="margin-top:30px">
+                                       <div class="column-content-inner">
+                                          <div class="widget align-left style-1 text-dark " >
+                                              <h2 class="title"><span>Skills and Qualifications</span></h2>                     
+                                          </div>
+                                          <div class="clearfix"></div>
+                                          <div class="custom-text  " ><p>{{ content.field_skills_qualification }}</p>
+                                          </div>	         
+                                       </div>  
+                                    </div>
+                                 </div>
+                                 <div  class="gsc-column col-lg-12 col-md-12 col-sm-12 col-xs-12 ">
+                                    <div class="column-inner  bg-size-cover  " style="margin-top:30px">
+                                       <div class="column-content-inner">
+                                          <div class="widget align-left style-1 text-dark " >
+                                             <h2 class="title"><span>Additional Requirements</span></h2>                     
+                                          </div>
+                                          <div class="clearfix"></div>
+                                          <div class="custom-text  " ><p>{{ content.field_additional_requirements|raw }}</p></div>	         
+                                       </div>  
+                                    </div>
+                                 </div>
+                                 <div  class="gsc-column col-lg-12 col-md-12 col-sm-12 col-xs-12 ">
+                                    <div class="column-inner  bg-size-cover  " style="margin-top:20px">
+                                       <div class="column-content-inner">
+                                          <div class="clearfix"></div>
+                                          <div class="btn-theme radius-2x job-large"> {{ content.field_application_link }} </div>
+                                       </div>  
+                                    </div>
+                                 </div>
+                              </div>
+                        </div>
+                     </div>
+                  </div>  
+			  		</div>  
+		      </div>
+		   </div>  
+      </div> 
+   </div>
+
+
+</div>
+</article>

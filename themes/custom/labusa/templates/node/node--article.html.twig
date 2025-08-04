@@ -1,0 +1,38 @@
+<div class="insight-detail-page">
+    <p class="insight-meta mb-2">
+        {% if node.field_select_category is not empty %}
+            {{ node.field_select_category.entity.name.value ~ " / " }}
+        {% else %}
+            {{ "Insight / " }}
+        {% endif %}
+        {{ node.changed.value|date("d F Y") ~ " / " }}
+        {{ node.comment.comment_count ~ " comments" }}
+    </p>
+
+    {% if node.field_tags is not empty %}
+        <div class="insight-tags mb-2-rem">
+            {% for tag in node.field_tags %}
+                {% if tag.entity is not null and tag.entity.tid is defined and tag.entity.tid.value is not null %}
+                    <a href="{{ path('entity.taxonomy_term.canonical', {'taxonomy_term': tag.entity.tid.value}) }}">
+                        {{ tag.entity.name.value }}
+                    </a>
+                    {% if not loop.last %}, {% endif %}
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    {% if node.body.summary %}
+        <p class="insight-summary mb-2-rem">{{ node.body.summary }}</p>
+    {% endif %}
+
+    {% if node.field_image is not empty %}
+        <div class="insight-image mb-12">{{ content.field_image.0 }}</div>
+        {# <p class="image-source mb-2-5-rem">{{ node.field_image.alt }}</p> #}
+    {% else %}
+        <div class="insight-image no-image mb-2-5-rem"></div>
+    {% endif %}
+    <div class="insight-content mb-4-rem">{{ node.body.value|raw }}</div>
+
+    {# <div class="comment">{{ content.comment }}</div> #}
+</div>

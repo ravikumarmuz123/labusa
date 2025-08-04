@@ -1,0 +1,88 @@
+.gsc-tabs-content{
+   background: $white;
+   .nav-tabs{
+      text-align: center;
+      flex-wrap: nowrap;
+      justify-content: space-around;
+      margin: 0 -8px;
+      margin-bottom: 60px;
+      border: 0;
+      > li{
+         display: inline-block;
+         flex-grow: 1;
+         padding: 0 8px;
+         > a{
+            font-size: 18px;
+            font-family: $font-second;
+            font-weight: 700;
+            padding: 15px 20px;
+            display: block;
+            background: #f3f3f3;
+            margin-right: 0;
+            &.active, &:hover{
+               background: $theme-color;
+               color: $white;
+            }
+            @media (max-width: 767px){
+               margin-bottom: 15px;
+            }
+         }
+      }
+      @media (max-width: 1024px){
+         margin-bottom: 30px;
+      }
+      @media (max-width: 767px){
+         flex-wrap: wrap;
+         margin-bottom: 15px;
+      }
+   }
+   .tab-content{
+      padding: 0px;
+      .title{
+         margin-bottom: 30px;
+         font-size: 30px;
+         line-height: 42px;
+      }
+      .tab-pane{
+         .images{
+            float: left;
+            width: 50%;
+            padding-right: 15px;
+            @media (max-width: 991px){
+               width: 100%;
+               padding-right: 0;
+               margin-bottom: 30px;
+            }
+            .content-inner{
+               width: 100%;
+               text-align: center;
+               padding-left: 0;
+               span{
+                  position: relative;
+                  display: inline-block;
+               }
+            }
+         }
+         .content-inner{
+            float: left;
+            width: 50%;
+            padding-left: 15px;
+            @media (max-width: 991px){
+               width: 100%;
+               padding-left: 0;
+            }
+         } 
+      }
+   }
+   &.style-2{
+      background: $white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 30px;
+   }
+   &.style-3{
+      background: $white;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 30px;
+   }
+}

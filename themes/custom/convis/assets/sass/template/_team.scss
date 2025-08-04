@@ -1,0 +1,412 @@
+.team-one{
+   &__single{
+      box-shadow: 0px 5px 30px 0px rgba(0, 0, 0, 0.07);
+      background: $white;
+      border: 10px solid $white;
+      margin-bottom: 30px;
+      transition: all 0.3s;
+   }
+   &__content{
+      padding: 30px 25px 25px;
+   }
+   &__image{
+      position: relative;
+      overflow: hidden;
+   }
+   &__name{
+      font-size: 20px;
+      margin: 0;
+   }
+   &__job{
+      margin-top: 10px;
+      color: $body-color;
+   }
+   &__desc{
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid $border-color;
+   }
+   &__social-icon{
+      @include size(50px, 50px);
+      font-size: 16px;
+      background: $theme-color;
+      color: $white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .3s;
+      transform: translateX(0);
+      position: absolute;
+      right: 0;
+      bottom: 0;
+   }
+   &__social-links{
+      position: absolute;
+      bottom: 0px;
+      right: 0px;
+      transform: translateX(50px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 2;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 15px;
+      background-color: $theme-color;
+      a{
+         color: $white;
+         font-size: 16px;
+         margin: 0 10px;
+         display: inline-block;
+         &:hover, &:focus, &:active{
+            color: $theme-color-second;
+         }
+      }
+   }
+    &__single{
+      &:hover{
+         border-color: $theme-color;
+         .team-one{
+            &__social-icon{
+               opacity: 0;
+               visibility: hidden;
+               transform: translateX(100%);
+            }
+            &__social-links{
+               opacity: 1;
+               visibility: visible;
+               transform: translateX(0);
+            }
+         }
+      }
+    }
+}
+.team-two{
+   &__single{
+      box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0);
+      background: #f3f3f3;
+      border: 2px solid #f3f3f3;
+      padding: 10px;
+      margin-bottom: 30px;
+      transition: all 0.3s;
+   }
+   &__content{
+      padding: 30px 25px 20px;
+   }
+   &__image{
+      position: relative;
+      overflow: hidden;
+   }
+   &__name{
+      font-size: 20px;
+      margin: 0;
+   }
+   &__job{
+      margin-top: 8px;
+      color: $body-color;
+   }
+   &__social-icon{
+      @include size(50px, 50px);
+      font-size: 16px;
+      background: $theme-color;
+      color: $white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .3s;
+      transform: translateX(0);
+      position: absolute;
+      right: 0;
+      bottom: 0;
+   }
+   &__social-links{
+      position: absolute;
+      bottom: 0px;
+      right: 0px;
+      transform: translateX(50px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 2;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 15px;
+      background-color: $theme-color;
+      a{
+         color: $white;
+         font-size: 16px;
+         margin: 0 10px;
+         display: inline-block;
+         &:hover, &:focus, &:active{
+            color: $theme-color-second;
+         }
+      }
+   }
+    &__single{
+      &:hover{
+         border-color: $theme-color;
+         background: $white;
+         .team-two{
+            &__social-icon{
+               opacity: 0;
+               visibility: hidden;
+               transform: translateX(100%);
+            }
+            &__social-links{
+               opacity: 1;
+               visibility: visible;
+               transform: translateX(0);
+            }
+         }
+      }
+    }
+}
+.team-three{
+   &__single{
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 30px;
+      position: relative;
+      &:after {
+        position: absolute;
+        content: "";
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 65%;
+        transition: all .4s ease-out 0s;
+        box-shadow: 0px 4px 20px rgba(0,0,0,.1);
+        z-index: -1;
+        background-color: $white;
+        transition: all 0.3s;
+      }
+   }
+   &__content{
+      margin-top: 50px;
+   }
+   &__image{
+      position: relative;
+      img{
+        border-radius: 50%;
+      }
+   }
+   &__name{
+      font-size: 20px;
+      margin: 0;
+   }
+   &__job{
+      margin-top: 8px;
+      color: $body-color;
+      text-transform: capitalize;
+   }
+   &__social-icon{
+      @include size(50px, 50px);
+      font-size: 16px;
+      background: $theme-color;
+      color: $white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(0);
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 50%) scaleX(1);
+      transition: all 0.3s;
+   }
+   &__social-links{
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translate(-50%, 50%) scaleX(0);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 2;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 15px;
+      background-color: $theme-color;
+      a{
+         color: $white;
+         font-size: 16px;
+         margin: 0 10px;
+         display: inline-block;
+         &:hover, &:focus, &:active{
+            color: $theme-color-second;
+         }
+      }
+   }
+    &__single{
+      &:hover{
+         &:after{
+          height: 100%;
+         }
+         .team-three{
+            &__social-icon{
+               opacity: 0;
+               visibility: hidden;
+              transform: translate(-50%, 50%) scaleX(0);
+            }
+            &__social-links{
+               opacity: 1;
+               visibility: visible;
+               transform: translate(-50%, 50%) scaleX(1);
+            }
+         }
+      }
+    }
+}
+.owl-item.center{
+  .team-three{
+    &__single:after{
+      height: 100%;
+    }
+    &__social-icon{
+       opacity: 0;
+       visibility: hidden;
+      transform: translate(-50%, 50%) scaleX(0);
+    }
+    &__social-links{
+       opacity: 1;
+       visibility: visible;
+       transform: translate(-50%, 50%) scaleX(1);
+    }
+ }
+}
+
+.team-block{
+  &.team-v2{
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    background: $white;
+    .team-image{
+      position: relative; 
+      background: transparent;
+      .socials-team{
+        z-index: 9;
+        width: auto;
+        padding: 10px 0;
+        @include opacity(0);
+        @include transition(all 0.15s); 
+        text-align: center;
+        position: absolute;
+        top: -20px;
+        right: 10px;
+        z-index: 9;
+        width: 32px;
+        a{
+          @include size(32px, 32px);
+          @include border-radius(50%);
+          line-height: 32px;
+          text-align: center;
+          color: $white;
+          background: $black-2;
+          font-size: 14px;
+          display: block;
+          margin-bottom: 10px;
+          &:hover, &:focus, &:active{
+            background: $theme-color;
+          }
+        }
+      }
+      .item-image{
+        position: relative;
+        a{
+          &:after{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            @include size(100%, 100%);
+            background: rgba(255, 255, 255, 0.8);
+            @include opacity(0);
+            z-index: 1;
+            @include transition(all 0.35s);
+          }
+        }
+      }
+    }
+    .team-content{
+      background: transparent;
+      position: relative;
+      text-align: left;
+      padding: 10px 20px 20px;
+      border: 1px solid $border-color;
+      border-top: 0;
+      .team-name{
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0;
+        line-height: 20px;
+        padding: 20px 0 6px;
+        text-transform: capitalize;
+      }
+      .team-job{
+        font-size: 13px;
+        color: #808080;
+        padding: 0 0 10px;
+      }
+    }
+    .team-skills{
+      .progress-label{
+        font-weight: 400!important;
+        font-size: 13px;
+        color: $black;
+        text-transform: capitalize;
+      }
+      .progress{
+        margin-bottom: 12px!important;
+        height: 2px!important;
+        .progress-bar span{
+          display: none;
+        }
+        .percentage{
+          font-size: 12px!important;
+          top: -22px;
+          color: $black;
+          font-weight: 400;
+        }
+      }
+    }
+    &:hover{
+      .team-image{
+        .item-image{
+          &:after{
+            opacity: 1;
+          }
+        }
+        .socials-team{
+          opacity: 1;
+          top: 10px;
+        }
+      }
+    }
+  }
+}
+
+.team-list{
+  .team-block{
+    .team-image{
+      width: 35%;
+      float: left;
+    }
+    .team-content{
+      padding-left: 30px;
+      width: 65%;
+      float: left;
+      .team-body{
+        display: block!important;
+        visibility: visible!important;
+        padding: 10px 0;
+      }
+    }
+  }
+}

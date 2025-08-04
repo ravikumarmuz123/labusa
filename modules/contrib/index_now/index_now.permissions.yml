@@ -1,0 +1,4 @@
+configure index now:
+  title: 'Configure Index Now'
+  description: 'Choose which content should use the index now protocol'
+  restrict access: true

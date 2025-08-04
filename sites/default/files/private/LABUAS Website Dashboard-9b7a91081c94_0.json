@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "labuas-website-d-1721073156704",
+  "private_key_id": "9b7a91081c9492b6b3f8969a8b27f18781c020cb",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCj8epN9xIMOyY+\nmBHYXQ8MvS/Eo9FjsWW/sibNB0u0mc8D08gpRvqHwpj3OMAzq6aib5odTByZGbk/\nAfYq43AIOXKTldUADKX/o5z58KP2qFoHOfQpdRzy/5uXaZeTkkPw007Wc5SX+zYR\nCLID/ee60HREd/qAv6ELMin7qlYWTEoRWamvXBlRENLw27AfsbuY+TxK4VjaOrR0\nixe1Mlv/1tVXc6qAt3bq8q7ZsIa0yFQf4PbzXMxMbL09CPSevii3EL3RSn0N5Txe\nShZg++avmEGZE5BtofdmehAuPA2vGhMnjfT8bqktlGFoTKa5vTuVq69yw3lZLXCC\nG7FnP6hZAgMBAAECggEAE52J+G6XjvWTx5j3x6CowJAxMzCbiLdMsoEtAcp97Rub\nCHzyHbgzmQM4PJoiavw+aYB7WsaExG+uuaJxMuP3/0/qTMy4SbN5uAq6KTB42bX+\nYY92TnCH+G4LTnQwkdRGAz4xGFkHXiDNMQAOloouS+yNgLSvOPDUoquLmOQiPTQN\n3Ef71AsdQz63TyH8jGqr6+xAxu4beE/ndImTCKGiSfCYbNbsiCmYDyp37Hj/GYaH\no6Ob5GHCq7sOjIlFFtrE3bNOoK9ZQV5NDVqHm3n8BzU3CB4lPYWTAEORgqy5i6BF\nr2LzxQxbvHx+e4dgicj09ZW8KIIGogONgjpgRP9VFQKBgQDdSeV/d2NbVPArkr4u\nQAoU6V/eZUtzcqmhGRaaZuOFRs+Ni4LABQjOtIl9+s7WVlVnfzmB/jYauHFPNMKi\nQeyeL9+aePYBvozZgEeim6bwkQfDxh1KaW3Trdo3rMHBTTwu+TEKlZ+BgZkGWRwB\nYdlhwzLkcX+2IhM6SFPGfpVVdQKBgQC9qVEUyue7E12IN+ZC3+aVy7YbUE6Wmnob\ndsfDgA7NdvYL+s/fUqoN/e3ghJzlxZ69k5QnHgVywXYaaPNu0bwwvUR4oTFQUFS9\niqYVpZhc3TQhjOTYHDCH/PARoa9xH8kJF60mmq61xLzcTaRMeHbwFBZzIBQI8yPL\nEPd6OpmW1QKBgA7qCRazNDYWnm1BYaH6XPOV2wlBKHmqc7ZQ244iexkjcZ+nlHNe\no35S+qVL/x7BCNaF45lYScs5PSHKe4e2C72JmndtyZ7KefG6zJkwBmtWSwCt3JGE\nU4udvwRbl19w1iqQTvbYqLxwwKCF5vZM4vrMziRJZgMffs5By6uoImZ1AoGAJTvS\nQSS8bYuVtyJSQBq4p/vAGoifhQ16n12oRgcj4M5T63In0Q3neKu7QXKHYsxzJ4CL\ne0p3g1nbl7+22rCuI1tkz9HFXqEGoddQV7uUt9ZtX5DLdGnEVU4gyzVUvf6hdvmA\n8q03U1P2R8GuWZzkrKkk5yELDd69ziXcj9BlSqkCgYBgJz5EnnJehuOORlPB5PwI\nAW5A7C6WB1TsVZtG4XpAqiqxUibeE0PlGdua+sis+ueEOGQUP7IcVM5N62oRgmEA\nYBM/qAZl89F3EauyaQUhPxmWurgmmHpz08NvU4rvai4GPGkA9OpjJxs8HmKLAegA\nv0nyBrLjkjQuwb3ssi5k0w==\n-----END PRIVATE KEY-----\n",
+  "client_email": "starting-account-scj1wx1hfnbw@labuas-website-d-1721073156704.iam.gserviceaccount.com",
+  "client_id": "113865664302430385663",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/starting-account-scj1wx1hfnbw%40labuas-website-d-1721073156704.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

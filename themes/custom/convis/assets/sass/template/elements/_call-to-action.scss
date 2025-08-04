@@ -1,0 +1,168 @@
+.call-to-action-one{
+   &__single{
+      max-width: 380px;
+      position: relative;
+      background: $theme-color;
+      &:before{
+         content: "";
+         position: absolute;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         background: url('#{$base-theme-image-path}/bg-theme-2.png') no-repeat center center transparent;
+         background-size: cover;
+         opacity: 0.2;
+         z-index: 1;
+      }
+   }
+   &__content{
+      padding: 40px 55px;
+      position: relative;
+      z-index: 2;
+      @media (max-width: 767px){
+         padding: 30px;
+      }
+   }
+   &__title{
+      line-height: 1.5em;
+      font-size: 24px;
+      margin: 0;
+      color: $white;
+   }
+   &__sub-title{
+      color: #7f8284;
+      font-size: 14px;
+      text-transform: uppercase;
+      font-weight: 500;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+   }
+
+   &__video{
+      margin-bottom: 45px;
+    .link-video{
+      display: inline-block;
+      font-size: 24px;
+      color: $white;
+      background: $theme-color;   
+      text-align: center;
+      position: relative;
+      @include transition(all 0.35s);
+      @include size(80px, 80px);
+      line-height: 82px;
+      @include media-breakpoint-down(md){
+        @include size(60px, 60px);
+        line-height: 62px;
+      }
+      &::before{
+        position: absolute;
+        content: '';
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        border: 1px solid #fff;
+        opacity: 0;
+        @include animation(pulse-border-2 1.5s linear infinite);
+      }
+      &::after{
+        position: absolute;
+        content: '';
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        border: 1px solid #fff;
+        opacity: 0;
+        @include animation(pulse-border 1s linear infinite);
+      }
+      &:hover{
+        @include scale(0.9);
+      }
+    }
+   }
+   &__action{
+      margin-top: 30px;
+   }
+   &__desc{
+      
+   }
+}
+.call-to-action-two{
+   &__single{
+      margin-bottom: 30px;
+   }
+   &__content{
+      padding: 40px 50px;
+      position: relative;
+      z-index: 2;
+      @media (max-width: 1024px){
+         padding: 30px 20px;
+      }
+   }
+   &__title{
+      line-height: 1.5em;
+      font-size: 24px;
+      margin: 0;
+      color: $white;
+   }
+   &__sub-title{
+      color: #7f8284;
+      font-size: 14px;
+      text-transform: uppercase;
+      font-weight: 500;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+   }
+
+   &__video{
+      margin-bottom: 45px;
+    .link-video{
+      display: inline-block;
+      font-size: 24px;
+      color: $white;
+      background: $theme-color;   
+      text-align: center;
+      position: relative;
+      @include transition(all 0.35s);
+      @include size(80px, 80px);
+      line-height: 82px;
+      @include media-breakpoint-down(md){
+        @include size(60px, 60px);
+        line-height: 62px;
+      }
+      &::before{
+        position: absolute;
+        content: '';
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        border: 1px solid #fff;
+        opacity: 0;
+        @include animation(pulse-border-2 1.5s linear infinite);
+      }
+      &::after{
+        position: absolute;
+        content: '';
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        border: 1px solid #fff;
+        opacity: 0;
+        @include animation(pulse-border 1s linear infinite);
+      }
+      &:hover{
+        @include scale(0.9);
+      }
+    }
+   }
+   &__action{
+      margin-top: 30px;
+   }
+   &__desc{
+      
+   }
+}

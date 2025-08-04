@@ -1,0 +1,7 @@
+name: Custom Menu Fields
+description: 'Adds description and display options to main navigation menu items'
+type: module
+core_version_requirement: ^9 || ^10 || ^11
+package: Custom
+dependencies:
+  - drupal:menu_ui

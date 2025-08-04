@@ -1,0 +1,9 @@
+global-styling:
+  css:
+    theme:
+      css/style.css: {}
+      css/layout.css: {}
+      css/paragraph.css: {}
+      css/theme.css: {}
+  js:
+    js/custom.js: {}

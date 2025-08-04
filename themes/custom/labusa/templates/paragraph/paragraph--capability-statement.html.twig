@@ -1,0 +1,25 @@
+<div{{ attributes.addClass(classes) }}>
+    <div class="capability-statement-wrapper">
+        <div class="d-flex align-items-center justify-content-between">
+            {% if paragraph.field_heading is not empty %}
+                <h2 class="block-title">{{ content.field_heading }}</h2>
+            {% endif %}
+            {% if paragraph.field_cta is not empty %}
+                <div class="cta-link-right-aligned d-none d-md-block">
+                    <a href="{{ content.field_cta.0['#url'] }}">{{ paragraph.field_cta.title }}</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="capability-statement-description">
+        {{content.field_heading_description}}
+    </div>
+    {% if paragraph.field_cta_text is not empty %}
+        <div class="cta-link-right-aligned d-md-none text-center pt-3">{{ content.field_cta_text }}</div>
+    {% endif %}
+</div>
+<div class="cta-link-right-aligned moble-cta-btn d-md-none d-sm-block">
+    <a href="{{ content.field_cta.0['#url'] }}">{{ paragraph.field_cta.title }}</a>
+</div>
+    

@@ -1,0 +1,4 @@
+index_now.settings:
+  title: 'Index Now'
+  route_name: 'index_now.settings'
+  parent: 'system.admin_config_services'

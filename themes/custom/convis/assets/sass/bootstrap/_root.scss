@@ -1,0 +1,54 @@
+:root {
+  // Custom variable values only support SassScript inside `#{}`.
+  @each $color, $value in $colors {
+    --#{$variable-prefix}#{$color}: #{$value};
+  }
+
+  @each $color, $value in $theme-colors {
+    --#{$variable-prefix}#{$color}: #{$value};
+  }
+
+  // Use `inspect` for lists so that quoted items keep the quotes.
+  // See https://github.com/sass/sass/issues/2383#issuecomment-336349172
+  --#{$variable-prefix}font-sans-serif: #{inspect($font-family-sans-serif)};
+  --#{$variable-prefix}font-monospace: #{inspect($font-family-monospace)};
+  --#{$variable-prefix}gradient: #{$gradient};
+
+  /****/
+  --convis-font-sans-serif: 'Manrope', sans-serif;
+  --convis-heading-font-family: 'Red Hat Display', sans-serif;
+
+  --convis-theme-color            : #3E64FF;
+  --convis-theme-color-second     : #17BE74;
+  
+  --font-body-weight              : 400;
+  --font-body-size                : 16px;
+
+  --body-color                    : #74787C;
+  --body-link-color               : #1a1a1a;
+  --body-link-color-hover         : #3E64FF;
+
+  --topbar-bg-color               : #1a1a1a;
+  --topbar-color                  : #ffffff;
+  --topbar-link-color             : #ffffff;
+  --topbar-link-color-hover       : #3E64FF;
+
+  --menu-link-color               : #1a1a1a;
+  --menu-link-color-hover         : #3E64FF;
+  --submenu-bg-color              : #ffffff;
+  --submenu-color                 : #1a1a1a;
+  --submenu-link-color            : #1a1a1a;
+  --submenu-link-color-hover      : #3E64FF;
+  --topbar-color-icon             : #3E64FF;
+
+  --footer-bg-color               : #0B0301; 
+  --footer-color                  : #888888;
+  --footer-link-color             : #BBBBBB;
+  --footer-link-color-hover       : #3E64FF;
+
+  --copyright-bg-color            : #1a1a1a; 
+  --copyright-color               : #999B9F;
+  --copyright-link-color          : #999B9F;
+  --copyright-link-color-hover    : #3E64FF;
+
+}

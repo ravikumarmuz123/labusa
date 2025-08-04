@@ -1,0 +1,730 @@
+.service-one{
+	&__single{
+		margin-bottom: 30px;
+		overflow: hidden;
+		padding: 10px;
+      background-color: $white;
+      box-shadow: 0px 4px 20px rgba(0,0,0,.07);
+	}
+	&__content{
+		padding: 30px 45px;
+	   position: relative;
+	   z-index: 1;
+	   &:before {
+			content: "";
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 145px;
+			height: 115px;
+			background-color: #F7F5F4;
+			z-index: -1;
+			clip-path: polygon(0 0, 0% 100%, 100% 0);
+		}
+		@media(max-width: 1024px){
+			padding: 30px 20px;
+		}
+	}
+	&__content-inner{
+		position: relative;
+		z-index: 2;
+	}
+	&__icon{
+		margin-bottom: 20px;
+		font-size: 50px;
+		line-height: 1;
+		color: $theme-color;
+		transition: .3s;
+	}
+	&__title{
+		font-size: 24px;
+		font-weight: 600;
+		margin: 0 0 15px;
+		text-transform: capitalize;
+	}
+	&__image{
+	}
+	&__link{
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 3;
+		@include size(100%, 100%);
+	}
+	&__wrap{
+		position: relative;
+		&:before {
+			content: "";
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 100%;
+			height: 100%;
+			z-index: 1;
+			background-color: $theme-color-second;
+			opacity: 0;
+			visibility: hidden;
+			transition: .3s;
+		}
+	}
+	&__action{
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		margin-top: -30px;
+		opacity: 0;
+		visibility: visible;
+		z-index: 2;
+		transition: .3s;
+		.btn-readmore{
+			font-size: 60px;
+			line-height: 1;
+			color: $white;
+			i{
+				transform: rotate(-45deg);
+			}
+		}
+	}
+	&__single{
+		&:hover, &:focus, &:active{
+			.service-one{
+				&__icon{
+					color: $theme-color-second;
+				}
+				&__wrap:before{
+					opacity: .75;
+    				visibility: visible;
+				}
+				&__action{
+					opacity: 1;
+					visibility: visible;
+    				margin: 0;
+				}
+			}
+		}
+	}
+}
+.service-two{ 
+   &__single{
+      margin-bottom: 30px;
+      position: relative;
+   }
+   &__wrap{
+      position: relative;
+      background: $white;
+      box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0);
+      padding: 130px 30px 30px;
+      transition: all 0.35s;
+      @media(max-width: 1024px){
+      	padding: 130px 20px 20px;
+      }
+   }
+   &__image{
+      position: relative;
+      z-index: 2;
+      padding: 0 30px;
+      margin-bottom: -100px;
+      text-align: center;
+      img{
+      	display: inline-block;
+      }
+   }
+   &__content{
+      display: flex;
+   }
+   &__icon{
+   	font-size: 45px;
+   	line-height: 1;
+   	color: $theme-color;
+   	margin-right: 25px;
+   	margin-top: 5px;
+   	transition: all 0.3s;
+   	@media (max-width: 1024px){
+   		margin-right: 20px;
+   	}
+   }
+   &__title{
+      font-size: 20px;
+      margin-bottom: 10px;
+      transition: all 0.3s;
+      @media(max-width: 1024px){
+      	font-size: 18px;
+      }
+      &:hover{
+      	text-decoration: underline;
+      }
+   }
+   &__desc{
+   	transition: all 0.3s;
+   }
+   &__action{
+   	position: relative;
+   	z-index: 3;
+   	text-align: right;
+   	margin-top: -50px;
+   	margin-right: 20px;
+      a{
+         width: 50px;
+         height: 50px;
+         font-size: 18px;
+         background: $white;
+         color: $theme-color;
+         border-radius: 50%;
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         i{
+         	transform: rotate(-45deg);
+         }
+	      &:hover, &:focus{
+	         background: $theme-color;
+	         color: $white;
+	      }
+	   }
+   }
+   &__link{
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1;
+   }
+   &__single{
+      &:hover{
+         .service-two{
+            &__wrap{
+               background: $theme-color;
+            }
+            &__icon{
+            	color: $white;
+            }
+            &__title{
+            	color: $white;
+            }
+            &__desc{
+            	color: $white; 
+            }
+         }
+      }
+   }
+}
+
+.service-three{
+	&__single{
+		margin-bottom: 30px;
+		background: $white;
+		position: relative;
+		overflow: hidden;
+      box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0);
+	}
+	&__image{
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: 1;
+		opacity: 0;
+		transition: all 0.3s;
+		&:before{
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: $white;
+			opacity: 0.8;
+		}
+		img{
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+	&__content{
+		padding: 40px 40px 40px 40px;
+		position: relative;
+		z-index: 2;
+		&:after{
+			content: '';
+			@include size(0, 3px);
+			background: $theme-color;
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			z-index: 2;
+			transition: all 0.35s;
+			opacity: 0;
+		}
+		@media (max-width: 1199px){
+			padding: 30px;
+		}
+		@media(max-width: 1024px){
+			padding: 20px;
+		}
+	}
+	&__link{
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 3;
+		@include size(100%, 100%);
+	}
+	&__icon{
+		width: 90px;
+		height: 90px;
+		font-size: 55px;
+		color: $theme-color;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+		&:before{
+			content: "";
+			position: absolute;
+			left: 0;
+			bottom: 0;
+			width: 100%;
+			height: 50%;
+			background-color: $theme-color;
+			opacity: 0.1;
+			border-radius: 0px 25px 0px 0px;
+			z-index: 2;
+			transition: .3s; 
+		}
+	}
+	&__title{
+		font-size: 22px;
+		margin-top: 30px; 
+	}
+	&__desc{
+		margin-top: 20px;
+	}
+	&__action{
+		margin-top: 20px;
+		a{
+			font-weight: 700;
+			font-size: 14px;
+			color: $body-color;
+			transition: all 0.3s;
+			i{
+				margin-left: 5px;
+				font-size: 12px;
+			}
+		}
+	}
+	&__single{
+		&:hover, &:focus, &:active{
+			.service-three{
+				&__image{
+					opacity: 0.38;
+				}
+				&__icon:before{
+					height: 100%;
+				}
+				&__content:after{
+					width: 100%;
+					opacity: 1;
+				}
+				&__action a{
+					color: $theme-color;
+				}
+			}
+		}
+	}
+}
+.service-four{
+	&__single{
+		background: $white;
+		border: 1px solid $border-color;
+		margin-bottom: 30px;
+		overflow: hidden;
+		text-align: center;
+		@include transition(all 0.35s);
+		position: relative;
+	}
+	&__content{
+		position: relative;
+		overflow: hidden;
+		z-index: 2;
+	}
+	&__icon{
+		font-size: 70px;
+		color: $link-color;
+		line-height: 1; 
+	}
+	&__title{
+		font-size: 20px;
+		@include transition(all 0.35s);
+		margin: 15px 0 0;
+	}
+	&__desc{
+		margin-top: 20px;
+		@include transition(all 0.35s);
+	}
+	&__image{
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: 1;
+		opacity: 0;
+		transition: all 0.3s;
+		img{
+			width: 100%!important;
+			height: 100%!important;
+			object-fit: cover;
+		}
+	}
+	&__shape{
+		position: absolute;
+    right: 0;
+    bottom: 0;
+    transform: translate(50%, 50%);
+    width: 270px;
+    height: 270px;
+    background-color: rgba(255,255,255,.05);
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0;
+    transition: all .4s ease-out 0s;
+		&:before, &:after{
+		 	position: absolute;
+			content: "";
+			bottom: 0;
+			right: 0;
+			background-color: rgba(255,255,255,.05);
+			border-radius: 50%;
+		}
+		&:before{
+			width: 210px;
+			height: 210px;
+		}
+		&:after{
+			width: 240px;
+			height: 240px;
+		}
+	}
+	&__content-inner{
+		position: relative;
+		z-index: 2;
+		padding: 40px;
+		@media(max-width: 1024px){
+			padding: 30px 20px;
+		}
+	}
+	&__link{
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 9;
+		@include size(100%, 100%);
+	}
+	&__single{
+		&:hover, &:focus, &:active{
+			border-color: $theme-color; 
+			background: $theme-color;
+			.service-four{
+				&__image{
+					opacity: 0.5;
+					mix-blend-mode: multiply;
+				}
+				&__shape{
+					transform: translate(45%, 45%);
+					opacity: 1;			
+				}
+				&__icon{
+					color: $white;
+				}
+				&__title{
+					color: $white;
+				}
+				&__desc{
+					color: $white;
+				}
+			}
+		}
+	}
+}
+.service-five{
+	&__single{
+		background: $white;
+		margin-bottom: 30px;
+		@include transition(all 0.35s);
+		position: relative;
+		box-shadow: 0px 4px 60px rgba(0,0,0,.1);
+		&:before{
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 0;
+			height: 100%;
+			background: $theme-color;
+			opacity: 0;
+			pointer-events: none;
+			@include transition(all 0.35s);
+		}
+	}
+	&__content{
+		position: relative;
+		padding: 5px 20px 5px 5px;
+		display: flex;
+		align-items: center;
+		z-index: 1;
+	}
+	&__icon{
+		font-size: 50px;
+		color: $white;
+		background: $theme-color;
+		line-height: 1; 
+		width: 105px;
+    	height: 105px;
+    	flex: 0 0 105px;
+    	display: flex;
+    	justify-content: center;
+    	align-items: center;
+    	clip-path: polygon(calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 0 100%, 0 0);
+    	margin-right: 30px;
+    	@include transition(all 0.35s);
+    	padding-right: 12px;
+    	@media (max-width: 1199px){
+    		width: 100px;
+	    	height: 100px;
+	    	flex: 0 0 100px;
+	    	margin-right: 20px;
+	    	font-size: 45px;
+    	}
+	}
+	&__title{
+		font-size: 20px;
+		line-height: 1.3;
+		@include transition(all 0.35s);
+		margin: 0;
+		@media (max-width: 1199px){
+			font-size: 18px;
+		}
+	}
+	&__desc{
+		margin-top: 20px;
+		@include transition(all 0.35s);
+	}
+	&__image{
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: 1;
+		opacity: 0;
+		transition: all 0.3s;
+		img{
+			width: 100%!important;
+			height: 100%!important;
+			object-fit: cover;
+		}
+	}
+	&__content-inner{
+	}
+	&__link{
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 2;
+		@include size(100%, 100%);
+	}
+	&__single{
+		&:hover, &:focus, &:active{
+			&:before{
+				opacity: 1;
+				width: 100%;
+			}
+			.service-five{
+				&__image{
+					opacity: 0.5;
+					mix-blend-mode: multiply;
+				}
+				&__icon{
+					color: $theme-color;
+					background: $white;
+				}
+				&__title{
+					color: $white;
+				}
+				&__desc{
+					color: $white;
+				}
+			}
+		}
+	}
+}
+.service-six{
+	&__single{
+		margin-bottom: 30px;
+		overflow: hidden;
+		background: #FAFAFA;
+		padding: 45px;
+		@include transition(all 0.35s);
+		position: relative;
+		@media (max-width: 1199px){
+			padding: 30px 20px;
+		}
+	}
+	&__content{
+		position: relative;
+		z-index: 2;
+	}
+	&__icon{
+		font-size: 55px;
+		color: $theme-color;
+		line-height: 1; 
+	}
+	&__title{
+		font-size: 22px;
+		@include transition(all 0.35s);
+		margin: 30px 0 0;
+		@media (max-width: 1024px){
+			font-size: 20px;
+		}
+	}
+	&__desc{
+		margin-top: 20px;
+		@include transition(all 0.35s);
+	}
+	&__image{
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: 1;
+		opacity: 0;
+		transition: all 0.3s;
+		img{
+			width: 100%!important;
+			height: 100%!important;
+			object-fit: cover;
+		}
+	}
+	&__shape{
+		position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-70%, -70%);
+    width: 270px;
+    height: 270px;
+    background-color: rgba(255,255,255,.05);
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0;
+    transition: all .4s ease-out 0s;
+		&:before, &:after{
+		 	position: absolute;
+			content: "";
+			top: 0;
+			left: 0;
+			background-color: rgba(255,255,255,.05);
+			border-radius: 50%;
+		}
+		&:before{
+			width: 210px;
+			height: 210px;
+		}
+		&:after{
+			width: 240px;
+			height: 240px;
+		}
+	}
+	&__action{
+		margin-top: 30px;
+		.btn-readmore{
+			font-size: 16px;
+			font-weight: 700;
+			color: $body-color;
+			i{
+				margin-left: 10px;
+			}
+		}
+	}
+	&__link{
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 1;
+		@include size(100%, 100%);
+	}
+	&__single{
+		&:hover, &:focus, &:active{
+			background: $theme-color;
+			.service-six{
+				&__image{
+					opacity: 0.5;
+					mix-blend-mode: multiply;
+				}
+				&__shape{
+					transform: translate(-60%, -60%);
+					opacity: 1;			
+				}
+				&__icon{
+					color: $white;
+				}
+				&__title{
+					color: $white;
+				}
+				&__desc{
+					color: $white;
+				}
+				&__action a{
+					color: $white;
+				}
+			}
+		}
+	}
+}
+//Carousel Center
+.owl-carousel .owl-item.center{
+	.service-one{
+		&__icon{
+			color: $theme-color-second;
+		}
+		&__title{
+			text-decoration: underline;
+		}
+		&__wrap:before{
+			opacity: .75;
+				visibility: visible;
+		}
+		&__action{
+			opacity: 1;
+			visibility: visible;
+				margin: 0;
+		}
+	}
+
+	.service-four{
+		&__single{
+			border-color: $theme-color; 
+			background: $theme-color;
+		}
+		&__image{
+			opacity: 1;
+		}
+		&__shape{
+			transform: translate(45%, 45%);
+			opacity: 1;			
+		}
+		&__icon{
+			color: $white;
+		}
+		&__title{
+			color: $white;
+		}
+		&__desc{
+			color: $white;
+		}
+	}
+}

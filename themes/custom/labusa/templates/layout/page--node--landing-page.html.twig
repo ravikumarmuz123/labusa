@@ -1,0 +1,21 @@
+{% include "@labusa/includes/header.html.twig" %}
+
+<div class="main-wrapper">
+  {% if page.breadcrumb %}
+    <div class="container">{{ page.breadcrumb }}</div>
+  {% endif %}
+
+  {% if page.content_top %}
+      <div class="content-top">{{ page.content_top }}</div>
+  {% endif %}
+
+  <div id="main-content" class="innerpage">
+    <div class="container">{{ page.landing_page_content }}</div>
+  </div>
+
+</div>
+{% if page.content_bottom %}
+    <div class="content-bottom">{{ page.content_bottom }}</div>
+{% endif %}
+
+{% include "@labusa/includes/footer.html.twig" %}

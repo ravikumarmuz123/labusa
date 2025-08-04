@@ -1,0 +1,129 @@
+html{
+  overflow-x: hidden!important;
+  font-size: var(--font-body-size);
+}
+body{
+  overflow: hidden!important;
+  position: relative;
+  -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+  max-width: 100%;
+  &.boxed{ 
+	 background-color: #EAF1F7;  
+	 div.gva-body-wrapper{
+		background: $white;
+		max-width: 1440px;  
+		margin: 0 auto;
+		box-shadow: 0px 2px 6px 2px rgba(0, 0, 0, 0.05);
+		position: relative;
+	 }
+  }
+  .body-page{
+	 background-color: #fff;
+  }
+  &.logged-in{
+	 &.toolbar-horizontal{ 
+		.header-1{
+		  margin-top: 39px;
+		}
+	 }
+  }
+  &.bg-dark{
+	 background: #EFF1F2;
+	 .gva-body-page{
+		background: #EFF1F2;
+	 }
+  }
+}
+
+.gav-help-region{
+   max-width: 1290px;
+   margin: 0 auto;
+}
+
+.area{
+  &.slideshow_content{
+	 .block{
+		margin-bottom: 0;
+	 }
+  }
+}
+
+.area-panel{
+  padding: 30px 0;
+}
+
+.help.show{
+   display: block!important;
+}
+
+.header-right{
+  .block{
+	 margin-bottom: 0;
+  }
+}
+
+#page-main-content{
+  min-height: 360px;
+  @media(max-width: 768.9px){
+	 min-height: 100px;
+  }
+}
+
+.main-menu{
+  .area-main-menu{
+	 .area-inner{
+		.block{
+		  margin-bottom: 0;
+		}
+	 }  
+  }
+}  
+
+.sidebar{
+  position: relative;
+}
+
+#footer{
+  	color: var(--footer-color); 
+  	font-size: 16px;
+  	font-weight: 400;
+  	background: url('#{$base-theme-image-path}/bg-footer.png') no-repeat left top var(--footer-bg-color); 
+  	background-size: cover;
+  	.menu a, .menu-inline a, .copy-right a{
+		 	color: var(--footer-link-color);
+		 	&:hover, &:focus{
+				color: var(--footer-link-color-hover);
+		 	}
+  	}
+ 		.socials a{
+ 			background: rgba(255,255,255,0.1);
+ 			font-size: 16px;
+ 			color: $white;
+ 			width: 40px;
+ 			height: 40px;
+ 			&:hover, &:focus{
+ 				background: $theme-color;
+ 				color: $white;
+ 				opacity: 1;
+ 			}
+ 		}
+  	.block{
+		 	padding-bottom: 0;
+		 	margin-bottom: 0;
+		 	.block-title{
+		 		font-size: 20px;
+		 		padding: 0;
+    		margin-bottom: 30px;
+				color: $white!important;
+				&:after, &:before{
+			  		display: none;
+				}
+		 	}
+  	}
+  	ul.menu-inline.text-right{
+			@media (max-width: 767px){
+				justify-content: flex-start;
+			}
+		}
+}

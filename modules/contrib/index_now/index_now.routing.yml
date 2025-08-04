@@ -1,0 +1,16 @@
+index_now.settings:
+  path: '/admin/config/services/index_now'
+  defaults:
+    _form: '\Drupal\index_now\Form\ModuleSettingsForm'
+    _title: 'Index Now Settings Form'
+  requirements:
+    _permission: 'configure index now'
+
+index_now.api_key:
+  path: '/index_now_api_key/{api_key}'
+  defaults:
+    _controller: '\Drupal\index_now\Controller\ApiKeyController::build'
+  requirements:
+    # This route must be accessible by IndexNow protocol (anonymous user).
+    _access: 'TRUE'
+    api_key: '[0-9a-f\-]+'

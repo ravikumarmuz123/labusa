@@ -1,0 +1,105 @@
+{%
+  	set classes = [
+	 	'node',
+	 	'node--type-' ~ node.bundle|clean_class,
+	 	node.isPromoted() ? 'node--promoted',
+	 	node.isSticky() ? 'node--sticky',
+	 	not node.isPublished() ? 'node--unpublished',
+	 	view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+	 	'clearfix',
+  	]
+%}
+
+<!-- Start Display article for teaser page -->
+
+{% if view_mode == 'teaser' %}
+
+  <div class="portfolio-one__single">      
+	 	<div class="portfolio-one__content">
+			<div class="portfolio-one__images">
+			  	{{ content.field_portfolio_images }}
+			  	<div class="portfolio-one__category">{{content.field_portfolio_tags}}</div>
+			  	<a class="portfolio-one__link" href="{{ url }}"></a>
+			</div>
+			<div class="portfolio-one__content-inner">
+			 	<h2 class="portfolio-one__title"> <a href="{{ url }}" rel="bookmark">{{ label }}</a> </h2>
+			 	<div class="portfolio-one__action"><a class="btn-inline-theme" href="{{ url }}">{{'Read More'|t}}<i class="fas fa-arrow-right"></i></a></div>
+			</div>
+	 	</div>
+  </div>
+
+{% elseif view_mode == 'teaser_2' %}
+  	{% set body %}{{content.body}}{% endset %}
+
+  	<div class="portfolio-two__single">      
+	 	<div class="portfolio-two__content">
+			<div class="portfolio-two__images">
+		  		{{ content.field_portfolio_images }}
+			</div>
+			<div class="portfolio-two__content-inner">
+				<div class="portfolio-two__shape"></div>
+			 	<div class="portfolio-two__category">{{content.field_portfolio_tags}}</div>
+			 	<h2 class="portfolio-two__title"><a href="{{ url }}" rel="bookmark">{{ label }}</a> </h2>
+			 	<div class="portfolio-two__action"><a class="btn-inline-white" href="{{ url }}">{{'Read More'|t}} <i class="fas fa-arrow-right"></i></a></div>   
+			</div>
+	 	</div>
+  	</div>
+
+{% elseif view_mode == 'teaser_3' %}
+	{% set body %}{{content.body}}{% endset %}
+ 	<div class="portfolio-three__single portfolio-item">      
+		<div class="portfolio-three__images">
+		  	{{ content.field_portfolio_images }}
+		</div>
+		<div class="portfolio-three__content">
+		  	<div class="portfolio-three__content-inner">
+				 	<div class="portfolio-three__category">{{ content.field_portfolio_tags }}</div>
+					<h3 class="portfolio-three__title"><a href="{{ url }}" rel="bookmark">{{ label }}</a></h3>    
+					<div class="portfolio-three__action"><a class="btn-inline" href="{{ url }}">{{'Read More'|t}} <i class="fas fa-arrow-right"></i></a></div> 
+					<span class="portfolio-three__shape"></span> 
+		  	</div>
+		</div>
+ 	</div>
+
+{% elseif view_mode == 'teaser_4' %}
+	<div class="portfolio-four__single portfolio-item">      
+		<div class="portfolio-four__images">
+		  	{{ content.field_portfolio_images }}
+		  	<div class="portfolio-four__read-more"><a class="link" href="{{ url }}"><span>{{ 'Read More'|t }}</span></a></div>
+		</div>
+		<div class="portfolio-four__content">
+		  	<div class="portfolio-four__content-inner">
+			 		<div class="portfolio-four__category">{{ content.field_portfolio_tags }}</div>
+					<h3 class="portfolio-four__title"><a href="{{ url }}" rel="bookmark">{{ label }}</a></h3>    
+					<div class="portfolio-four__desc">{{ body|striptags }}</div>
+		  	</div>
+		</div>
+ 	</div>
+{% else %}
+
+<!-- Start Display article for detail page -->
+{% set xcol = "col-md-12 col-sm-12 col-xs-12"  %}
+{% if informations %}
+  {% set xcol = "col-md-6 col-sm-12 col-xs-12"  %}
+{% endif %} 
+
+<article{{ attributes.addClass(classes) }}>
+  	<div class="header-title">
+	 	<div class="container">
+			<h2 class="title"><span>{{ label }}</span></h2>
+	 	</div>
+		</div>     
+	<div{{ content_attributes.addClass('node__content', 'clearfix') }}>
+	  	{{ content|without('field_portfolio_images', 'field_portfolio_tags', 'comment') }}
+	</div>
+	{% if content.comment %}
+		<div id="node-single-comment">
+		 	<div id="comments">
+			 	{{ content.comment }}
+		  	</div>  
+		</div>
+	{% endif %}
+</article>
+
+<!-- End Display article for detail page -->
+{% endif %}

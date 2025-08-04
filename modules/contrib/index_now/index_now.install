@@ -1,0 +1,65 @@
+<?php
+
+/**
+ * @file
+ * Manage the install of the index_now module.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function index_now_install() {
+  \Drupal::service('index_now.apikey.manager')->generateKey();
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function index_now_uninstall() {
+  \Drupal::service('config.factory')
+    ->getEditable('index_now.settings')
+    ->delete();
+}
+
+/**
+ * Implements hook_requirements().
+ */
+function index_now_requirements($phase) {
+  $requirements = [];
+
+  if ('runtime' === $phase) {
+    $api_key = \Drupal::service('index_now.apikey.manager')->getKey();
+
+    if (empty($api_key)) {
+      $requirements['index_now_apikey'] = [
+        'title' => t('Index Now API key'),
+        'value' => t('Index Now module is active, but no API key found. Run <em>drush index_now:keygenerate</em>'),
+        'severity' => REQUIREMENT_WARNING,
+      ];
+    }
+  }
+
+  return $requirements;
+}
+
+/**
+ * Implements hook_update_N().
+ *
+ * Search for an existing API key stored as a state and delete it if it exists.
+ * Generate a new API key.
+ */
+function index_now_update_9200() {
+  $api_key = \Drupal::service('state')->get('index_now_api_key');
+
+  if (!empty($api_key)) {
+    // Delete the API key stored as a state.
+    \Drupal::service('state')->delete('index_now_api_key');
+  }
+
+  $api_key = \Drupal::service('index_now.apikey.manager')->getKey();
+
+  if (empty($api_key)) {
+    // Generate an API key if none has been found.
+    \Drupal::service('index_now.apikey.manager')->generateKey();
+  }
+}

@@ -1,0 +1,52 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the custom_menu_fields module.
+ */
+
+/**
+ * Implements hook_schema().
+ */
+function custom_menu_fields_schema()
+{
+    $schema['custom_menu_fields'] = [
+        'description' => 'Stores additional menu item fields',
+        'fields' => [
+            'id' => [
+                'type' => 'serial',
+                'unsigned' => TRUE,
+                'not null' => TRUE,
+            ],
+            'menu_link_id' => [
+                'type' => 'varchar',
+                'length' => 255,
+                'not null' => TRUE,
+            ],
+            'description' => [
+                'type' => 'text',
+                'not null' => FALSE,
+                'size' => 'big',
+            ],
+            'display_option' => [
+                'type' => 'varchar',
+                'length' => 32,
+                'not null' => TRUE,
+                'default' => 'title',
+            ],
+        ],
+        'primary key' => ['id'],
+        'indexes' => [
+            'menu_link_id' => ['menu_link_id'],
+        ],
+    ];
+    return $schema;
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function custom_menu_fields_uninstall()
+{
+    \Drupal::database()->schema()->dropTable('custom_menu_fields');
+}

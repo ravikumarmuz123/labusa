@@ -1,0 +1,117 @@
+.video-box-one{
+	&__single{
+		position: relative;
+	 &.has-image{
+		text-align: center;
+	 }
+	}
+	&__content{
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		&.has-image{
+		  position: absolute;
+		  top: 50%;
+		  left: 50%;
+		  transform: translate(-50%, -50%);
+		}
+	}
+	&__link{
+		 height: 65px;
+		 width: 65px;
+		 display: flex;
+		 align-items: center;
+		 justify-content: center;
+		 color: $theme-color-second;
+		 background: $white;
+		 border-radius: 0;
+		 font-size: 18px;
+		 position: relative;
+		 z-index: 1;
+	 &::before{
+		position: absolute;
+		content: '';
+		left: 0;
+		top: 0;
+		height: 100%;
+		width: 100%;
+		border: 1px solid #fff;
+		opacity: 0;
+		@include animation(pulse-border-2 1.5s linear infinite);
+	 }
+	 &::after{
+		position: absolute;
+		content: '';
+		left: 0;
+		top: 0;
+		height: 100%;
+		width: 100%;
+		border: 1px solid #fff;
+		opacity: 0;
+		@include animation(pulse-border 1s linear infinite);
+	 }
+	}
+}
+
+.video-box-two{
+	&__single{
+	 	position: relative;
+	 	&.has-image{
+			text-align: center;
+	 	}
+	}
+	&__image{
+	 	display: inline-block;
+	}
+	&__content{
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		&.has-image{
+		  	position: absolute;
+		  	top: 50%;
+		  	left: 50%;
+		  	transform: translate(-50%, -50%);
+		}
+	}
+	&__link{
+		height: 80px;
+		width: 80px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: $white;
+		border-radius: 50%;
+		background: $theme-color;
+		font-size: 20px;
+		position: relative;
+		z-index: 1;
+		&::before{
+			position: absolute;
+			content: '';
+			left: 0;
+			top: 0;
+			height: 100%;
+			width: 100%;
+			border: 1px solid #fff;
+			opacity: 0;
+			border-radius: 50%;
+			@include animation(pulse-border-2 1.5s linear infinite);
+		}
+		&::after{
+			position: absolute;
+			content: '';
+			left: 0;
+			top: 0;
+			height: 100%;
+			width: 100%;
+			border: 1px solid #fff;
+			opacity: 0;
+			border-radius: 50%;
+			@include animation(pulse-border 1s linear infinite);
+		}
+		i{
+			color: $white;
+		}
+	}
+}

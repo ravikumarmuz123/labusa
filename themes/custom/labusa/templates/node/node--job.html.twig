@@ -1,0 +1,62 @@
+<div class="job-detail-page">
+    <div class="row gy-3 g-md-0 mb-4-rem">
+        <div class="col-md-7 py-4">
+            <div class="job-information">
+                <div class="row gy-4">
+                    <div class="col-md-6 job-code">
+                        <h6>Job Code</h6>
+                        {{ content.field_job_code.0 }}
+                    </div>
+                    <div class="col-md-6 job-location">
+                        <h6>Location</h6>
+                        {{ content.field_job_location.0 }}
+                    </div>
+                    <div class="col-md-6 job-terms">
+                        <h6>Terms</h6>
+                        {{ content.field_terms.0 }}
+                    </div>
+                    <div class="col-md-6 job-salary">
+                        <h6>Salary/Rate</h6>
+                        {{ content.field_salary_rate.0 }}
+                    </div>
+                    <div class="col-12">
+                        <h6>Skills Required</h6>
+                        {{ content.field_skills_required.0 }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5">
+            {% if content.field_job_banner is not empty %}
+                <div class="job-banner">
+                    {{ content.field_job_banner.0 }}
+                </div>
+            {% else %}
+                <div class="job-banner no-image"></div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="job-details-wrapper">
+        <div class="job-overview mb-5">
+            <h4 class="heading">Job Overview</h4>
+            {{ content.body.0 }}
+        </div>
+        <div class="job-responsibilities mb-5">
+            <h4 class="heading">Responsiblities</h4>
+            {{ content.field_responsibilities.0 }}
+        </div>
+        <div class="job-qualifications mb-5">
+            <h4 class="heading">Skills and Qualifications</h4>
+            {{ content.field_skills_qualification.0 }}
+        </div>
+        {% if content.field_additional_requirements is not empty %}
+            <div class="job-additional-requirements mb-5">
+                <h4 class="heading mb-12">Additional Requirements</h4>
+                {{ node.field_additional_requirements.value|raw }}
+            </div>
+        {% endif %}
+        <div class="job-apply mb-5">
+            <a class="btn-primary-with-icon" href="{{ node.field_application_link.uri }}">Apply Now</a>
+        </div>
+    </div>
+</div>

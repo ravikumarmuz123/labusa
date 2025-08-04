@@ -1,0 +1,32 @@
+name: labusa
+type: theme
+description: 'labusa subtheme based on Bootstrap 5 theme.'
+core_version_requirement: '^10.1 || ^11.0'
+'base theme': bootstrap5
+libraries:
+  - labusa/global-styling
+ckeditor_stylesheets:
+  - css/style.css
+ckeditor5-stylesheets:
+  - css/ck5style.css
+regions:
+  nav_branding: 'Navigation branding region'
+  nav_main: 'Main navigation region'
+  search_form: 'Search form region'
+  breadcrumb: Breadcrumbs
+  landing_page_content: 'Landing page content'
+  content_top: 'Content top region'
+  content: 'Main content'
+  content_bottom: 'Content bottom region'
+  sidebar_first: 'Sidebar first'
+  sidebar_second: 'Sidebar second'
+  footer_top_1: 'Footer top column 1'
+  footer_top_2: 'Footer top column 2'
+  footer_top_3: 'Footer top column 3'
+  footer_top_4: 'Footer top column 4'
+  footer_top_5: 'Footer top column 5'
+  footer_top_6: 'Footer top column 6'
+  footer_top_7: 'Footer top column 7'
+  footer_bottom: 'Footer bottom region'
+libraries-override:
+  bootstrap5/global-styling: false

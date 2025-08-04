@@ -1,0 +1,46 @@
+<?php
+
+namespace Drupal\services\Plugin\ServiceDefinition;
+
+use Drupal\Core\Messenger\MessengerTrait;
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\services\ServiceDefinitionBase;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Route;
+use Symfony\Component\Serializer\SerializerInterface;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
+
+/**
+ * @ServiceDefinition(
+ *   id = "user_logout",
+ *   methods = {
+ *     "POST"
+ *   },
+ *   title = @Translation("User logout"),
+ *   description = @Translation("Allows users to logout."),
+ *   category = @Translation("User"),
+ *   path = "user/logout"
+ * )
+ */
+class UserLogout extends ServiceDefinitionBase {
+  use StringTranslationTrait;
+  use MessengerTrait;
+
+  /**
+   * {@inheritdoc}
+   */
+  public function processRoute(Route $route) {
+    $route->setRequirement('_user_is_logged_in', 'TRUE');
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function processRequest(Request $request, RouteMatchInterface $route_match, SerializerInterface $serializer) {
+    user_logout();
+    $this->messenger()->addMessage($this->t('User successfully logged out'), 'status', FALSE);
+
+    return [];
+  }
+
+}

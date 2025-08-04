@@ -1,0 +1,462 @@
+/* ----------- Hero Banner Block ----------- */
+
+.hero-banner-wrapper .row{
+    align-items: center;
+}
+.hero-banner-wrapper h2{
+    background: var(--header-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+}
+.hero-banner-wrapper :is(.field--name-body, .field--name-field-description){
+    font-size: 20px;
+    color: var(--color-natural-100);
+    margin-bottom: 32px;
+}
+.hero-banner-wrapper .field--type-link a{
+    min-width: 262px;
+}
+
+/* ----------------- Capablity Statement ------------------ */
+
+.capability-statement-wrapper{
+    margin-bottom: 12px;
+}
+.capability-statement-wrapper .block-title{
+    margin-bottom: 0;
+}
+.capability-statement-description .field--name-field-heading-description{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+.capability-statement-description .field--name-field-heading-description :is(.field__item, .field__item > .paragraph, .basic-tile-card){
+    height: 100%;
+}
+
+/* ----------- Header + Discription + CTA + Image ----------- */
+
+.heading-description-cta-img h5{
+    color: var(--color-secondary-300);
+}
+.heading-description-cta-img:has(.field--name-field-upload-image) :is(.field--name-body, .field--name-field-description){
+    font-size: 20px;
+    max-width: 568px;
+}
+.heading-description-cta-img :is(.field--name-body, .field--name-field-description){
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--color-natural-200);
+}
+.heading-description-cta-img .field--name-field-upload-image img{
+    width: 100%;
+}
+:is(.field--name-body, .field--name-field-description, .description) p:last-child{
+    margin-bottom: 0;
+}
+
+/* ------------ Tile Cards Layout design -------------- */
+
+.tile-card{
+    background: #FFFFFF;
+    padding: 16px;
+    box-shadow: var(--card-shadow);
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.1s ease;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+}
+.tile-card::after{
+    content: '';
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    height: 24px;
+    width: 24px;
+    background: url(../images/arrow-right-primary.svg) center/contain no-repeat;
+    cursor: pointer;
+}
+.tile-card a.cta-link{
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+}
+.tile-card .title{
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+.tile-card .description{
+    font-size: 14px;
+    font-weight: 300;
+    color: #FFFFFF;
+}
+.tile-card .image-icon{
+    margin-top: auto;
+}
+.tile-card:hover{
+    background: var(--color-primary-300);
+}
+.tile-card:hover .title{
+    color: #FFFFFF;
+}
+.tile-card:hover::after{
+    background: url(../images/arrow-right-white.svg) center/contain no-repeat;
+}
+.tile-card:hover .image-icon img{
+    visibility: hidden;
+}
+
+
+/* ................................ Paragraph explore-services ............................................. */
+
+.paragraph--type--explore-services .field--name-field-heading{
+    color: var(--color-primary-300);
+    font-size: 40px;
+    margin-bottom: 12px;
+    line-height: normal;
+}
+.paragraph--type--explore-services .field--name-field-sub-heading{
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    color: var(--color-natural-200);
+    line-height: normal;
+}
+.paragraph--type--explore-services .field--name-field-add-item{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 64px;
+}
+
+/* ------------------ Type icon-title-description ----------- */
+
+.paragraph--type--icon-title-description .field--name-field-icon{
+    margin-bottom: 30px;
+}
+.paragraph--type--icon-title-description .field--name-field-icon img{
+    max-width: 100px;
+}
+.paragraph--type--icon-title-description .field--name-field-title{
+    font-size: 20px;
+    line-height: 26px;
+    color: var(--color-natural-300);
+    margin-bottom: 8px;
+}
+.paragraph--type--icon-title-description .field--name-field-description{
+    color: var(--color-natural-200);
+    max-width: 440px;
+}
+
+/* --------------- Why-choose-labusa ----------------- */
+
+.paragraph--type--why-choose-labusa .field--name-field-heading{
+    color: var(--color-primary-300);
+    line-height: normal;
+    font-size: 2.5rem;
+    margin-bottom: 40px;   
+}
+.paragraph--type--why-choose-labusa .field--name-field-heading-description{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 64px;
+}
+.paragraph--type--why-choose-labusa .paragraph--type--heading-description{
+    display: flex;
+    column-gap: 16px;
+}
+.paragraph--type--why-choose-labusa .paragraph--type--heading-description::before{
+    content: '';
+    display: inline-block;
+    height: 24px;
+    width: 24px;
+    background: url(../images/check.svg) center/contain no-repeat;
+    flex-shrink: 0;
+}
+
+.paragraph--type--why-choose-labusa .basic-tile-card .title{
+    font-size: 20px;
+    color: var(--color-natural-200);
+    margin-bottom: 8px;
+}
+.paragraph--type--why-choose-labusa .basic-tile-card .description{
+    font-size: 16px;
+}
+
+/* --------------------------- Type Heading + Body ------------------------ */
+
+.paragraph--type--list-content .field--name-field-heading{
+    font-size: 32px;
+    line-height: normal;
+    color: var(--color-natural-300);
+    margin-bottom: 32px;
+}
+.paragraph--type--list-content .basic-tile-card .title{
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+.paragraph--type--list-content .basic-tile-card .description{
+    font-size: 16px;
+}
+.paragraph--type--list-content .basic-tile-card .description p{
+    margin-bottom: 0;
+}
+.paragraph--type--list-content .field--name-field-heading-description > .field__item{
+    position: relative;
+    padding-left: 36px;
+}
+.paragraph--type--list-content .field--name-field-heading-description > .field__item:not(:last-child){
+    margin-bottom: 32px;
+}
+.paragraph--type--list-content .field--name-field-heading-description > .field__item::before{
+    content: '';
+    position: absolute;
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    top: 6px;
+    left: 6px;
+    background: var(--color-primary-300);
+}
+.paragraph--type--list-content.list__two_columns .field--name-field-heading-description{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+}
+.paragraph--type--list-content:has(.field--name-field-cta) .field--name-field-heading-description{
+    margin-bottom: 64px;
+}
+.paragraph--type--list-content .field--name-field-description-text{
+    font-size: 18px;
+    color: var(--color-natural-200);
+    margin-bottom: 16px;
+}
+
+/* --------------------------- Type Two columns heading + description ------------------------ */
+
+.paragraph--type--two-columns-heading-description .field--name-field-heading-description{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 40px;
+    column-gap: 60px;
+}
+.paragraph--type--two-columns-heading-description .basic-tile-card .title{
+    font-size: 18px;
+    color: var(--color-natural-200);
+}
+.paragraph--type--two-columns-heading-description .basic-tile-card .description{
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--color-natural-200);
+}
+
+/* ------------------------- Type Certificate / Liscence ---------------------------- */
+
+.paragraph--type--certificate-liscence .field--name-field-title{
+    font-size: 32px;
+    color: var(--color-natural-300);
+    margin-bottom: 32px;
+}
+.paragraph--type--certificate-liscence .basic-tile-card{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+.paragraph--type--certificate-liscence .basic-tile-card .title{
+    font-size: 20px;
+    color: var(--color-natural-200);
+    display: inline-flex;
+    align-items: center;
+}
+.paragraph--type--certificate-liscence .basic-tile-card .title::before{
+    content: '';
+    display: inline-block;
+    height: 24px;
+    width: 24px;
+    background: url(../images/certificate-icon-primary.svg) center/contain no-repeat;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+.paragraph--type--certificate-liscence .basic-tile-card .description{
+    font-size: 16px;
+    font-weight: 300;
+    text-align: end;
+}
+
+/* ------------------------ Type Simple Paragraph -------------------------- */
+
+.paragraph--type--simple-paragraph .field--name-field-heading{
+    font-size: 24px;
+    line-height: normal;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+.paragraph--type--simple-paragraph .field--name-field-description{
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 25px;
+    color: var(--color-natural-200);
+}
+.paragraph--type--simple-paragraph .field--name-field-description p:not(:last-child){
+    margin-bottom: 24px;
+}
+#main-content .field--name-field-add-section > .field__item:has(.paragraph--type--simple-paragraph):not(:last-child){
+    margin-bottom: 56px;
+}
+
+/* --------------------------- Heading + Description with file ------------------ */
+
+.paragraph--type--heading-description-with-file.list__two_columns .field--name-field-add-file-content{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 40px;
+}
+
+/* ------------ Child ---------- */
+
+.paragraph--type--heading-description-file .title{
+    font-size: 32px;
+    color: var(--color-natural-300);
+    margin-bottom: 16px;
+}
+.paragraph--type--heading-description-file .description{
+    color: var(--color-natural-200);
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 40px;
+}
+.paragraph--type--heading-description-file .cta-wrapper{
+    margin-bottom: 20px;
+}
+
+/* -------------------- Type Key Features ---------------- */
+
+.paragraph--type--key-feature > h5.title{
+    color: var(--color-natural-300);
+    margin-bottom: 16px;
+}
+.paragraph--type--key-feature > h5.title > span{
+    color: var(--color-primary-300);
+}
+.paragraph--type--key-feature.list__two_columns .field--name-field-heading-description{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 16px;
+}
+.paragraph--type--key-feature .basic-tile-card{
+    position: relative;
+    padding-left: 40px;
+}
+.paragraph--type--key-feature .basic-tile-card::before{
+    content: '';
+    position: absolute;
+    height: 24px;
+    width: 24px;
+    top: 0;
+    left: 0;
+    background: url(../images/check-icon-primary.svg) center/contain no-repeat;
+    margin-right: 16px;
+}
+.paragraph--type--key-feature .basic-tile-card .description{
+    font-size: 16px;
+}
+.paragraph--type--key-feature .basic-tile-card .description p:last-child{
+    margin-bottom: 0;
+}
+
+/* --------------- Type Ordering Information ------------ */
+
+.paragraph--type--ordering-information .content > h5.title{
+    font-size: 32px;
+    color: #011B38;
+    margin-bottom: 16px;
+}
+.paragraph--type--ordering-information .content > p > span{
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--color-primary-300);
+}
+.paragraph--type--ordering-information .content .description p > span{
+    color: var(--color-primary-300);
+}
+.paragraph--type--ordering-information .image-wrapper img{
+    width: 400px;
+}
+    
+
+/* ------------------ Media Query ------------------ */
+
+@media only screen and (max-width: 991px){
+    .hero-banner-wrapper h2{
+        font-size: 40px;
+    }
+}
+
+@media only screen and (max-width: 767px){
+    .paragraph--type--why-choose-labusa .basic-tile-card .description,
+    .paragraph--type--ordering-information .content{
+        font-size: 14px;
+    }
+    .heading-description-cta-img :is(.field--name-body, .field--name-field-description){
+        font-size: 16px !important;
+    }
+    .paragraph--type--explore-services .field--name-field-heading,
+    .paragraph--type--why-choose-labusa .field--name-field-heading,
+    .paragraph--type--list-content .field--name-field-heading,
+    .paragraph--type--certificate-liscence .field--name-field-title,
+    .paragraph--type--ordering-information .content > h5.title{
+        font-size: 20px;
+    }
+    .paragraph--type--heading-description-file .title{
+        font-size: 24px;
+    }
+    .paragraph--type--ordering-information .content > p > span{
+        font-size: 16px;
+        display: block;
+    }
+    .paragraph--type--explore-services .field--name-field-sub-heading,
+    .paragraph--type--list-content .basic-tile-card .title,
+    .paragraph--type--certificate-liscence .basic-tile-card .title,
+    .hero-banner-wrapper :is(.field--name-body, .field--name-field-description){
+        font-size: 18px;
+    }
+    .paragraph--type--explore-services .field--name-field-add-item,
+    .paragraph--type--heading-description-with-file.list__two_columns .field--name-field-add-file-content{
+        grid-template-columns: 1fr;
+        row-gap: 40px;
+    }
+    .paragraph--type--why-choose-labusa .field--name-field-heading-description,
+    .paragraph--type--two-columns-heading-description .field--name-field-heading-description,
+    .paragraph--type--list-content.list__two_columns .field--name-field-heading-description,
+    .paragraph--type--key-feature.list__two_columns .field--name-field-heading-description{
+        grid-template-columns: 1fr;
+        row-gap: 20px;
+    }
+    .paragraph--type--why-choose-labusa .basic-tile-card .title{
+        font-size: 18px;
+    }
+    .hero-banner-wrapper h2{
+        font-size: 28px;
+    }
+    .paragraph--type--certificate-liscence .basic-tile-card{
+        flex-direction: column;
+        justify-content: start;
+        align-items: start;
+    }
+    .paragraph--type--certificate-liscence .basic-tile-card .title{
+        margin-bottom: 6px;
+    }
+    .paragraph--type--certificate-liscence .basic-tile-card .description{
+        padding-left: 40px;
+        text-align: start;
+    }
+    
+}

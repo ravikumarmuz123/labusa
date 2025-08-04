@@ -1,0 +1,73 @@
+<?php
+
+use Drupal\Core\Url;
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * @file
+ * labusa theme file.
+ */
+/**
+ * Block suggestions for custom block bundles.
+ */
+
+function labusa_preprocess_html(&$variables)
+{
+	if ($node = \Drupal::routeMatch()->getParameter('node')) {
+		$node_id = $node->id();
+		$variables['attributes']['class'][] = 'page-node-id-' . $node_id;
+	}
+}
+function labusa_theme_suggestions_block_alter(array &$suggestions, array $variables)
+{
+	if (isset($variables['elements']['content']['#block_content'])) {
+		array_splice($suggestions, 1, 0, 'block__bundle__' . $variables['elements']['content']['#block_content']->bundle());
+	}
+}
+
+function labusa_preprocess_block(&$variables)
+{
+	if (!empty($variables['elements']['#configuration']['label_display']) && $variables['elements']['#configuration']['label_display'] == 'visible') {
+		$variables['title_attributes']['class'][] = 'block-title';
+	}
+}
+
+function labusa_preprocess_page_title(&$variables)
+{
+	$variables['title_attributes']['class'][] = 'page-title';
+}
+
+function labusa_theme_suggestions_page_alter(&$suggestions, $variables)
+{
+	if ($node = \Drupal::routeMatch()->getParameter('node')) {
+		if ($node->bundle() == 'landing_page') {
+			$suggestions[] = 'page__node__landing_page';
+		}
+		if ($node->bundle() == 'article') {
+			$suggestions[] = 'page__node__article';
+		}
+	}
+}
+
+
+
+/**
+ * Implements hook_preprocess_HOOK() for breadcrumb templates.
+ */
+function labusa_preprocess_breadcrumb(&$variables){
+	$route_match = \Drupal::routeMatch();
+	$request = \Drupal::request();
+	$route = $route_match->getRouteObject();
+
+	$title = \Drupal::service('title_resolver')->getTitle($request, $route);
+
+	if (empty($title)) {
+		$title = \Drupal::service('current_route_match')->getParameter('node')?->label();
+	}
+
+	if (!empty($title)) {
+		$variables['breadcrumb'][] = [
+			'text' => $title
+		];
+	}
+}

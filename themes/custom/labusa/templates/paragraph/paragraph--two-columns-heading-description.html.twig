@@ -1,0 +1,30 @@
+{%
+set classes = [
+'paragraph',
+'paragraph--type--' ~ paragraph.bundle|clean_class,
+'paragraph-id--' ~ paragraph.id(),
+view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+not paragraph.isPublished() ? 'paragraph--unpublished',
+paragraph.field_content_display.value
+]
+%}
+
+{% if paragraph.field_do_you_want_shade.value == '1' %}
+    {% set with_shade =  with_shade ~ ' with-shade' %}
+{% endif %}
+
+<div{{ attributes.addClass(classes) }}>
+    <div class="two-columns-heading-description">
+        {% if paragraph.field_title is not empty or content.field_cta is not empty %}
+            <div class="d-flex align-items-center justify-content-between mb-2-5-rem">
+                {% if paragraph.field_title is not empty %}
+                    <h5 class="mb-0">{{ paragraph.field_title.value }}</h5>
+                {% endif %}
+                {% if paragraph.field_cta is not empty %}
+                    <a href="{{ content.field_cta.0['#url'] }}" class="cta-link-right-aligned d-none d-md-block">{{ paragraph.field_cta.title }}</a>
+                {% endif %}
+            </div>
+        {% endif %}
+        {{ content.field_heading_description }}
+    </div>
+</div>
